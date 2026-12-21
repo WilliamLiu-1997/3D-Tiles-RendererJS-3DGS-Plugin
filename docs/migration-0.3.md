@@ -1,18 +1,27 @@
 # Migrating from 0.2.x to 0.3.x
 
-The current dependency baseline is Gaussian Splat Lite 1.6 and Three.js
-0.187.0. The `GaussianSplatPlugin` constructor is unchanged, and existing
-SPZ-compressed glTF/GLB tiles do not need to be converted again.
-Uncompressed Gaussian glTF/GLB tiles are also supported.
+The `GaussianSplatPlugin` constructor is unchanged. Existing SPZ-compressed
+glTF/GLB tiles need no conversion. Plugin `0.3.1` also supports uncompressed
+Gaussian glTF/GLB tiles.
 
 ## Update dependencies
 
-```bash
-npm install 3d-tiles-rendererjs-3dgs-plugin@^0.3.1 gaussian-splat-lite@^1.6.0 three@^0.187.0 3d-tiles-renderer@^0.5.0
-```
+Use Node.js `22.12.0` or newer. For plugin `0.3.2` with GSL 1.x, follow the
+[installation instructions](../README.md#installation) to install Gaussian
+Splat Lite (GSL) `^1.6.0` and Three.js `>=0.187.0`.
 
-Use Node.js `22.12.0` or newer and Three.js `0.187.0` or newer.
-Gaussian Splat Lite versions below `1.6.0` are outside the supported range.
+### Optional: GSL 2.x
+
+Starting with `0.3.2`, the plugin also accepts GSL `^2.0.0`. GSL 2.x requires
+Three.js `>=0.188.0` and changes code that handles raycast hits or renderer
+disposal:
+
+- Read the splat index from `hit.splat.index` instead of `hit.index`.
+- Call `await splatRenderer.dispose()` before disposing the Three.js renderer.
+
+See the
+[GSL 2.0.0 release notes](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/v2.0.0/CHANGELOG.md)
+for its other breaking changes.
 
 ## Choose a renderer
 
@@ -31,7 +40,8 @@ scene.add(splatRenderer);
 ```
 
 `WebGPURenderer` supports native WebGPU, automatic WebGL2 fallback, and
-`forceWebGL: true`. The application still owns and disposes the Splat renderer.
+`forceWebGL: true`. The application still owns the Splat renderer and must
+dispose it before the Three.js renderer.
 Native WebGPU requires a compatible browser/GPU and HTTPS or localhost.
 
 For camera resolution, use the overload supported by both renderer types:
@@ -50,24 +60,22 @@ This avoids the WebGL-only TypeScript parameter on
 
 ## Review appearance and picking
 
-The plugin inherits renderer and mesh defaults from the installed GSL version.
-With GSL 1.0:
+The plugin inherits the defaults of the installed GSL version.
 
-| Setting | GSL 1.0 behavior | Upgrade guidance |
+| Setting | GSL 1.6 and newer | Upgrade guidance |
 | --- | --- | --- |
 | `preBlurAmount` / `blurAmount` | Defaults are `0.3` / `0` | Set `0` / `0.3` on `GaussianSplatRenderer` to restore the GSL 0.1 defaults, or retain your application's explicit values. |
 | `minPixelRadius` | Measures screen pixels independently of `focalAdjustment` | Divide the previous value by `focalAdjustment` to retain the previous effective cutoff. The numeric default remains `1`. |
-| `minRaycastOpacity` | Defaults to `0.15` | Pass an explicit value to `GaussianSplatPlugin` to retain the threshold used by your previous GSL version. Earlier 0.1 releases used `0.05`; GSL 0.1.16 used `0.1`. |
+| `minRaycastOpacity` | Defaults to `0.1` | Plugin 0.2.x used `0.05` with GSL before 0.1.16 and `0.1` with GSL 0.1.16 or newer. Plugin 0.3.0 with GSL 1.0–1.2 used `0.15`. Pass your previous value to `GaussianSplatPlugin` to keep it. |
 
-Native WebGPU uses GPU sorting; both WebGL2 paths use asynchronous Worker/WASM
-sorting. Small appearance differences between backends are possible, and
-equal-depth Splats have no guaranteed source order on native WebGPU.
+Native WebGPU sorts before drawing. Both WebGL2 paths sort asynchronously
+by default. Small appearance differences between backends are possible, and
+equal-depth splats have no guaranteed source order on native WebGPU.
 
-GSL custom GLSL shaders remain specific to `WebGLRenderer`; they are not
-accepted by `WebGPURenderer`, including its WebGL2 backend. See the
-[GSL 1.0 release notes](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/releases/tag/v1.0.0)
-and [renderer reference](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/v1.0.0/docs/GaussianSplatRenderer.md)
-for the complete backend and default changes.
+GSL `1.1.5` removed the `vertexShader`, `fragmentShader`, and `extraUniforms`
+options from `GaussianSplatRenderer` on all backends. With GSL 2.x, use
+[shader modifiers](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/v2.0.0/docs/SplatModifiers.md)
+to move, rotate, resize, or recolor splats.
 
 ## Tile integration
 

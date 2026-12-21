@@ -4,9 +4,7 @@ The Gaussian splat renderer is WebXR-aware when `renderer.xr.isPresenting`.
 The integration below applies to `WebGLRenderer` and an initialized
 `WebGPURenderer`, subject to browser/device support for the chosen backend
 and XR session. Initialize `WebGPURenderer` with `await renderer.init()` before
-creating `GaussianSplatRenderer`. GSL's `autoStochastic` mode is disabled in
-XR; manual stochastic rendering is available through its
-[renderer API](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/v1.0.0/docs/GaussianSplatRenderer.md#webxr).
+creating `GaussianSplatRenderer`.
 
 For a pure WebXR render loop, use the same session-switching pattern as the
 upstream

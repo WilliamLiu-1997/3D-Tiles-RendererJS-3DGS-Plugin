@@ -1,7 +1,7 @@
 # Migrating from 0.1.x to 0.2.x
 
 This guide documents the original 0.2 migration. When upgrading to 0.3.x,
-also follow the [GSL 1.0 / WebGPU migration guide](docs/migration-0.3.md) for
+also follow the [0.2.x to 0.3.x migration guide](docs/migration-0.3.md) for
 current dependency requirements and defaults.
 
 Version 0.2 replaces the Spark rendering backend with

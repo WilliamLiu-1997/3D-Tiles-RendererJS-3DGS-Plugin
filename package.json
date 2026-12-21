@@ -1,6 +1,6 @@
 {
   "name": "3d-tiles-rendererjs-3dgs-plugin",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Gaussian splat tile plugin for 3d-tiles-renderer with WebGPU and WebGL2 rendering powered by Gaussian Splat Lite.",
   "author": "William Liu <lyz15972107087@gmail.com>",
   "type": "module",
@@ -65,22 +65,22 @@
   ],
   "peerDependencies": {
     "3d-tiles-renderer": "^0.5.0",
-    "gaussian-splat-lite": "^1.6.0",
+    "gaussian-splat-lite": "^1.6.0 || ^2.0.0",
     "three": ">=0.187.0"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "3d-tiles-renderer": "^0.5.0",
-    "gaussian-splat-lite": "1.6.0",
+    "gaussian-splat-lite": "2.0.0",
     "publint": "0.3.24",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
     "vite": "^6.4.3"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
-    "esbuild@0.27.7": true,
+    "esbuild@0.27.2": true,
     "fsevents@2.3.3": true
   }
 }

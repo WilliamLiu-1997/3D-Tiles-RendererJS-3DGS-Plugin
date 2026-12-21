@@ -7,6 +7,21 @@ Versioning.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-22
+
+### Changed
+
+- Widen the `gaussian-splat-lite` peer dependency from `^1.6.0` to
+  `^1.6.0 || ^2.0.0`. GSL 2.0 requires Three.js `>=0.188.0`
+  ([#10](https://github.com/WilliamLiu-1997/3D-Tiles-RendererJS-3DGS-Plugin/issues/10)).
+- Develop and build the demo against GSL `2.0.0` and Three.js `0.188.0`.
+- Update the Vite and esbuild lockfile entries to resolve npm audit findings.
+
+### Fixed
+
+- Remove documentation for `renderDepth`, `autoStochastic`, and
+  `StochasticResolvePass`, which GSL removed in 1.2.0.
+
 ## [0.3.1] - 2026-11-01
 
 ### Added
